@@ -184,9 +184,30 @@
               </div>
             </div>
 
+            <!-- 预测引导示例 -->
+            <div class="console-section examples-section">
+              <div class="console-header">
+                <span class="console-label">◈ 预测示例</span>
+                <span class="console-meta">点击填充</span>
+              </div>
+              <div class="example-tags">
+                <button
+                  v-for="example in predictionExamples"
+                  :key="example.id"
+                  class="example-tag"
+                  :class="'category-' + example.category"
+                  @click="fillExample(example.prompt)"
+                  :title="example.prompt"
+                >
+                  <span class="tag-category">{{ example.label }}</span>
+                  <span class="tag-text">{{ example.short }}</span>
+                </button>
+              </div>
+            </div>
+
             <!-- 启动按钮 -->
             <div class="console-section btn-section">
-              <button 
+              <button
                 class="start-engine-btn"
                 @click="startSimulation"
                 :disabled="!canSubmit || loading"
@@ -278,6 +299,57 @@ const addFiles = (newFiles) => {
 // 移除文件
 const removeFile = (index) => {
   files.value.splice(index, 1)
+}
+
+// 预测示例
+const predictionExamples = [
+  {
+    id: 1,
+    category: 'opinion',
+    label: '舆情',
+    short: '政策撤回后的民间反应',
+    prompt: '若某高校发布撤销对某学生处分的公告，会引发怎样的舆情走向？各方群体如何反应？'
+  },
+  {
+    id: 2,
+    category: 'policy',
+    label: '政策',
+    short: '限购令放开后的市场效应',
+    prompt: '若一线城市全面放开购房限制，未来半年内房地产市场将如何演变？各类购房者、开发商、地方政府会如何行动？'
+  },
+  {
+    id: 3,
+    category: 'finance',
+    label: '金融',
+    short: '突发降息对市场的冲击',
+    prompt: '若央行突然宣布降息50个基点，股市、债市、汇率以及普通储户的反应会如何演化？'
+  },
+  {
+    id: 4,
+    category: 'creative',
+    label: '创作',
+    short: '红楼梦后四十回推演',
+    prompt: '基于《红楼梦》前八十回的人物关系与性格设定，推演贾府最终结局及各主要人物的命运走向。'
+  },
+  {
+    id: 5,
+    category: 'opinion',
+    label: '舆情',
+    short: '科技公司裁员的社会讨论',
+    prompt: '若某头部科技公司宣布大规模裁员20%，社交媒体上的讨论会呈现怎样的分化？员工、投资者、竞争对手各自如何响应？'
+  },
+  {
+    id: 6,
+    category: 'policy',
+    label: '政策',
+    short: '新能源补贴退坡影响',
+    prompt: '若国家宣布新能源汽车补贴全面退坡，消费者购买意愿、车企策略以及上下游产业链将如何调整？'
+  }
+]
+
+// 填充示例到输入框
+const fillExample = (prompt) => {
+  formData.value.simulationRequirement = prompt
 }
 
 // 滚动到底部
@@ -814,6 +886,77 @@ const startSimulation = () => {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: #AAA;
+}
+
+/* 预测示例区 */
+.examples-section {
+  padding-bottom: 10px;
+}
+
+.example-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.example-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #DDD;
+  background: #FAFAFA;
+  cursor: pointer;
+  font-family: var(--font-cn);
+  font-size: 0.78rem;
+  color: #444;
+  transition: all 0.2s;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.example-tag:hover {
+  border-color: #999;
+  background: #F0F0F0;
+  color: var(--black);
+}
+
+.tag-category {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.tag-text {
+  color: #555;
+}
+
+.example-tag:hover .tag-text {
+  color: var(--black);
+}
+
+/* 分类颜色 */
+.category-opinion .tag-category {
+  background: rgba(255, 69, 0, 0.1);
+  color: var(--orange);
+}
+
+.category-policy .tag-category {
+  background: rgba(0, 0, 0, 0.07);
+  color: #333;
+}
+
+.category-finance .tag-category {
+  background: rgba(0, 128, 64, 0.1);
+  color: #006432;
+}
+
+.category-creative .tag-category {
+  background: rgba(80, 0, 160, 0.08);
+  color: #5000a0;
 }
 
 .start-engine-btn {
